@@ -334,7 +334,33 @@
         }
 
         function fmtARS(n) { return '$ ' + n.toLocaleString('es-AR', { minimumFractionDigits: 0, maximumFractionDigits: 0 }); }
-        function parseArg(str) { if (!str) return 0; return parseFloat(str.replace(/[^0-9,.]/g, '').replace(',', '.')) || 0; }
+        function parseArg(str) {
+            if (!str) return 0;
+            // Limpiar: solo dígitos, comas y puntos
+            let s = str.replace(/[^0-9,.]/g, '');
+            if (!s) return 0;
+            // Si tiene coma y punto, la coma es separador de miles
+            if (s.includes(',') && s.includes('.')) {
+                s = s.replace(/\./g, '').replace(',', '.');
+            }
+            // Si tiene coma como último separador con exactamente 3 dígitos después, es separador de miles (formato argentino: 130.000)
+            else if (s.includes('.') && s.match(/\.\d{3}$/)) {
+                s = s.replace(/\./g, '');
+            }
+            // Si tiene coma con 1 o 2 dígitos después, es decimal
+            else if (s.includes(',') && s.match(/,\d{1,2}$/)) {
+                s = s.replace(',', '.');
+            }
+            // Si tiene coma con 3 dígitos después, es separador de miles argentino
+            else if (s.includes(',') && s.match(/,\d{3}$/)) {
+                s = s.replace(/,/g, '');
+            }
+            // Punto como separador de miles
+            else if (s.includes('.') && s.match(/\.\d{3}/)) {
+                s = s.replace(/\./g, '');
+            }
+            return parseFloat(s) || 0;
+        }
 
         renderizarTabla();
     </script>
