@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Media 500 — Calculadora de Inversión OOH</title>
+    <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
     <style>
         :root {
             --bg: #0d1117;
@@ -205,6 +206,7 @@
         <div class="actions-bar">
             <div class="summary"><strong id="countRows">0</strong> ítems</div>
             <div>
+                <button class="btn btn-outline btn-sm" onclick="descargarImagen()">📸 Descargar como imagen</button>
                 <button class="btn btn-outline btn-sm" onclick="exportarCSV()">📥 Exportar CSV</button>
                 <button class="btn btn-outline btn-sm" onclick="limpiarTabla()" style="color: var(--red); border-color: var(--red); margin-left: 8px;">🗑️ Limpiar</button>
             </div>
@@ -360,6 +362,24 @@
                 s = s.replace(/\./g, '');
             }
             return parseFloat(s) || 0;
+        }
+
+        async function descargarImagen() {
+            if (filas.length === 0) { alert('No hay datos en la tabla para descargar.'); return; }
+            const tabla = document.querySelector('.table-card');
+            // Ocultar botones de eliminar para la captura
+            const botones = tabla.querySelectorAll('.btn-danger');
+            botones.forEach(b => b.style.display = 'none');
+            // Forzar fondo sólido
+            tabla.style.background = '#161b22';
+            const canvas = await html2canvas(tabla, { backgroundColor: '#161b22', scale: 2 });
+            // Restaurar botones y fondo
+            botones.forEach(b => b.style.display = '');
+            tabla.style.background = '';
+            const link = document.createElement('a');
+            link.download = `media500_cotizacion_${new Date().toISOString().slice(0,10)}.png`;
+            link.href = canvas.toDataURL('image/png');
+            link.click();
         }
 
         renderizarTabla();
