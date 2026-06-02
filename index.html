@@ -85,31 +85,34 @@
         .btn-sm { padding: 4px 10px; height: auto; font-size: 0.78rem; }
 
         .table-card {
-            background: #008fd5; border: 1px solid rgba(255,255,255,0.15);
+            background: #ffffff; border: 1px solid #d0d5dd;
             border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow);
         }
         table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
-        thead { background: rgba(0,0,0,0.15); }
+        thead { background: #0a1628; }
         th {
             padding: 12px 16px; text-align: left; font-size: 0.72rem; font-weight: 700;
-            text-transform: uppercase; letter-spacing: 0.6px; color: rgba(255,255,255,0.75);
-            border-bottom: 2px solid rgba(255,255,255,0.2);
+            text-transform: uppercase; letter-spacing: 0.6px; color: #d0d8e8;
+            border-bottom: 2px solid #1670b8;
         }
         th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; }
-        td { padding: 10px 16px; border-bottom: 1px solid rgba(255,255,255,0.15); color: #fff; }
+        td { padding: 10px 16px; border-bottom: 1px solid #e2e6ed; color: #1a1a2e; }
+        tr.row-even td { background: #f5f7fa; }
+        tr.row-odd td { background: #ffffff; }
         td input {
             background: transparent; border: 1px solid transparent; border-radius: 4px;
-            color: #fff; padding: 4px 6px; font-size: 0.9rem; font-family: inherit;
+            color: #1a1a2e; padding: 4px 6px; font-size: 0.9rem; font-family: inherit;
             font-variant-numeric: tabular-nums; width: 110px; text-align: right; transition: all 0.15s;
         }
-        td input:focus { outline: none; border-color: rgba(255,255,255,0.6); background: rgba(255,255,255,0.1); }
-        td input:hover { border-color: rgba(255,255,255,0.25); }
+        td input:focus { outline: none; border-color: #1670b8; background: #e8f0f8; }
+        td input:hover { border-color: #c0ccda; }
         .total-row td {
-            font-weight: 700; font-size: 1rem; background: rgba(0,0,0,0.2);
-            border-top: 2px solid rgba(255,255,255,0.3); border-bottom: none; color: #fff;
+            font-weight: 700; font-size: 1rem;
+            background: #008fd5; color: #ffffff;
+            border-top: 3px solid #1670b8; border-bottom: none;
         }
-        .total-row .label { color: #fff; }
-        .empty-state { text-align: center; padding: 48px 24px; color: rgba(255,255,255,0.7); }
+        .total-row .label { color: #ffffff; }
+        .empty-state { text-align: center; padding: 48px 24px; color: #8896a8; }
         .empty-state .icon { font-size: 3rem; margin-bottom: 12px; }
         .actions-bar {
             display: flex; justify-content: space-between; align-items: center;
@@ -278,8 +281,9 @@
                 const tProd = fila.cantidad * fila.puProd;
                 totalExh += tExh;
                 totalProd += tProd;
+                const rowClass = idx % 2 === 0 ? 'row-even' : 'row-odd';
 
-                html += `<tr data-id="${fila.id}">
+                html += `<tr class="${rowClass}" data-id="${fila.id}">
                     <td><input type="number" value="${fila.cantidad}" min="1" step="1"
                         onchange="actualizarFila(${idx},'cantidad',this.value)" style="width:65px;"></td>
                     <td>${fila.formato}</td>
@@ -371,8 +375,8 @@
             const botones = tabla.querySelectorAll('.btn-danger');
             botones.forEach(b => b.style.display = 'none');
             // Forzar fondo sólido
-            tabla.style.background = '#008fd5';
-            const canvas = await html2canvas(tabla, { backgroundColor: '#008fd5', scale: 2 });
+            tabla.style.background = '#ffffff';
+            const canvas = await html2canvas(tabla, { backgroundColor: '#ffffff', scale: 2 });
             // Restaurar botones y fondo
             botones.forEach(b => b.style.display = '');
             tabla.style.background = '';
